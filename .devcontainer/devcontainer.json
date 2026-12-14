@@ -1,22 +1,12 @@
 {
-  "name": "n8n Cloud Environment",
+  "name": "Cloud PC",
   "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
   "features": {
-    "ghcr.io/devcontainers/features/node:1": {
-      "version": "20"
-    }
+    "ghcr.io/devcontainers/features/desktop-lite:1": {}
   },
-  "forwardPorts":5678,
-  "portsAttributes": {
-    "5678": {
-      "label": "n8n Web UI",
-      "onAutoForward": "openBrowser",
-      "visibility": "public"
-    }
-  },
-  "postCreateCommand": "npm install -g n8n",
-  "postStartCommand": "nohup n8n start > /tmp/n8n.log 2>&1 &",
-  "hostRequirements": {
-    "cpus": 4
-  }
+  "forwardPorts": [6080],
+  "hostRequirements": { "cpus": 4 }
 }
+
+🔑 Desktop password: Asjola@123
+🌐 Open port 6080 in the Ports tab (globe icon) → Connect
