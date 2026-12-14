@@ -1,5 +1,48 @@
+
 {
-  "image": "mcr.microsoft.com/devcontainers/universal:2",
-  "features": {},
-  "ghcr.io/devcontainers-extra/features/n8n:1": {}
+  "name": "Node.js + n8n Codespace",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:22",
+
+  "features": {
+    "ghcr.io/devcontainers/features/git:1": {}
+  },
+
+  "forwardPorts": [
+    5678
+  ],
+
+  "portsAttributes": {
+    "5678": {
+      "label": "n8n Web Interface",
+      "onAutoForward": "openBrowser",
+      "protocol": "http"
+    }
+  },
+
+  "postCreateCommand": "npm install -g n8n",
+
+  "postStartCommand": "mkdir -p ${containerWorkspaceFolder}/.n8n-data",
+
+  "containerEnv": {
+    "N8N_PORT": "5678",
+    "N8N_LISTEN_ADDRESS": "0.0.0.0",
+    "N8N_PROTOCOL": "https",
+    "N8N_SECURE_COOKIE": "false",
+    "N8N_USER_FOLDER": "/workspaces/${localWorkspaceFolderBasename}/.n8n-data",
+    "GENERIC_TIMEZONE": "Asia/Kolkata",
+    "TZ": "Asia/Kolkata"
+  },
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "dbaeumer.vscode-eslint",
+        "esbenp.prettier-vscode"
+      ]
+    }
+  },
+
+  "postAttachCommand": "echo 'Run n8n using: n8n start'",
+
+  "remoteUser": "node"
 }
